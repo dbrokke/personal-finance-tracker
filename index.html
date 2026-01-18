@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker</title>
+    <!-- Link to our CSS file for styling -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Plaid Link SDK -->
+    <script src="https://cdn.plaid.com/link/v2/stable/link-initialize.js"></script>
+</head>
+<body>
+    <!-- Header/Navigation Bar -->
+    <header class="header">
+        <h1>Finance Tracker</h1>
+        <nav>
+            <button class="nav-btn active">Dashboard</button>
+            <button class="nav-btn">Transactions</button>
+            <button class="nav-btn">Budgets</button>
+            <button class="nav-btn">Settings</button>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- RUNNING BALANCE CARD - The big number at the top -->
+        <div class="card running-balance-card">
+            <div class="card-content-center">
+                <p class="label">Running Balance</p>
+                <!-- This will be updated by JavaScript -->
+                <h1 class="balance-amount" id="runningBalance">$0.00</h1>
+                <p class="subtitle">Total Cash - Credit Card Debt</p>
+            </div>
+        </div>
+
+        <!-- TWO COLUMN LAYOUT for Cash and Credit -->
+        <div class="summary-grid">
+
+            <!-- CASH ACCOUNTS CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Total Cash</h3>
+                </div>
+                <div class="card-content">
+                    <!-- This will show total across all bank accounts -->
+                    <h2 class="amount positive" id="totalCash">$0.00</h2>
+
+                    <!-- List of individual bank accounts -->
+                    <div class="accounts-list" id="cashAccountsList">
+                        <p class="empty-state">No accounts added yet</p>
+                    </div>
+
+                    <!-- Button to connect bank with Plaid -->
+                    <button class="btn btn-primary" onclick="connectBank()">
+                        🔗 Connect Bank Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- CREDIT CARD DEBT CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Credit Card Debt</h3>
+                </div>
+                <div class="card-content">
+                    <!-- This will show total credit card debt -->
+                    <h2 class="amount negative" id="totalCredit">$0.00</h2>
+
+                    <!-- List of individual credit cards -->
+                    <div class="accounts-list" id="creditAccountsList">
+                        <p class="empty-state">No credit cards added yet</p>
+                    </div>
+
+                    <!-- Button to connect credit card with Plaid -->
+                    <button class="btn btn-primary" onclick="connectBank()">
+                        🔗 Connect Credit Card
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Link to our JavaScript file for functionality -->
+    <script src="app.js"></script>
+</body>
+</html>
